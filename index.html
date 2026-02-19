@@ -1,0 +1,254 @@
+<!DOCTYPE html> <!-- Tells the browser this is an HTML5 document -->
+
+<html>
+<head>
+
+    <!-- Title shown in the browser tab -->
+    <title>Q3 Seatwork 2</title>
+
+    <!-- Bootstrap CSS framework for ready-made styles -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+      /* Style for summary tag */
+      summary{
+        background-color: #736255;
+      }  
+
+      /* Set fixed height and width for store images */
+      #Judea, #Divisoria{
+          height: 100px;
+          width: 300px;
+      }
+
+      /* Make row display horizontally using flexbox */
+      .row {
+        display: flex;
+        text-align: center;
+      }
+
+      /* Make each div inside row share equal space */
+      .row div {
+        flex: 1; 
+      }
+
+      /* Style for the budget container */
+      #brands{
+        width: 860px;
+        background-color: #cfae9b; 
+        height: 200px;
+        padding: 20px;
+      }
+
+      /* Body styling */
+      body{
+        font-family: Monaco;
+        background-image: url(https://i.pinimg.com/originals/be/f6/7a/bef67abbc237f9003d4e8528eaba2192.gif);
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      /* Navbar gradient background */
+      .navbar{
+        background-image: linear-gradient(to right, #cfae9b,#fff3e6, #fac5e4);
+      }
+
+      /* Main title styling */
+      h1{
+        color: #736255;
+      }
+
+      /* Main buttons styling */
+      #buttons, #brand_btn{
+        color: #bd6297;
+        background-color: #fac5e4; 
+        border: 3px solid #bd6297;
+        border-radius: 20px;
+        width: 300px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      /* Brand buttons smaller font */
+      #brand_btn{
+        font-size: 15px;
+        background-color: #fac5e4;
+      }
+
+      /* Laptop gif size */
+      #laptop{
+        height: 60px;
+        width: 60px;
+      }
+
+      /* Budget input styling */
+      #budget{
+        text-align: center;
+        font-size: 25px;
+        color: #fac5e4;
+      }
+
+      /* Footer styling */
+      .footer {
+        margin-top: 10%;
+        position: fixed;
+        left: 0;#736255
+        bottom: 0;
+        width: 100%;
+        color: white;
+      }
+
+      /* Bold background */
+      b{
+        background-color: #736255;
+      }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-md">
+  <div class="container-fluid">
+
+    <!-- Left side links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="#" style="font-size: 20px; color: white;">Shop</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" style="font-size: 20px; color: white;">Locate</a>
+      </li>
+    </ul>
+
+    <!-- Center Title -->
+    <center>
+      <h1>୧ ‧₊˚Product Locator ೀ⊹˚.</h1>
+    </center>
+
+    <!-- Search Bar -->
+    <form class="d-flex">
+      <input class="form-control me-2" type="text" placeholder="Search">
+      <button class="btn btn-primary" type="button">Search</button>
+    </form>
+
+  </div>
+</nav>
+
+<br>
+
+<!-- BUDGET SECTION -->
+<center>
+<div id="brands">
+
+  <form>
+    <h3>
+      Wanna buy a new ice cream maker? 
+      <img id="laptop" src="https://i.pinimg.com/originals/b0/b4/e7/b0b4e788f3ab8d3bb1ea8acca68801de.gif">
+      <br>
+      Enter your budget and let's find the right one for you!
+    </h3> 
+
+    <!-- User types budget here -->
+    <input type="text" class="form-control" id="budget" placeholder="Enter here...">
+  </form>
+
+</div>
+</center>
+
+<br>
+
+<!-- BUTTON SECTION -->
+<div class="container">
+  <div class="row">
+
+    <!-- Brand & Discount Button -->
+    <div>
+      <button id="buttons" class="btn" onclick="showBrand()">
+        Brand & Discounts
+      </button>
+
+      <!-- Output will appear here -->
+      <div id="brand"></div>
+    </div>
+
+    <!-- Store Location Button -->
+    <div>
+      <button id="buttons" class="btn" onclick="showStore()">
+        Store Location
+      </button>
+
+      <!-- Store info will appear here -->
+      <div id="stores"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JAVASCRIPT SECTION -->
+<script>
+
+  // Function runs when Brand & Discounts button is clicked
+  function showBrand(){
+
+    // Get value from input field and convert to number
+    let budget = Number(document.getElementById('budget').value);
+
+    // Compute 20% discount
+    let disc = budget * 0.20;
+
+    // Format discount to 2 decimal places
+    let finalPrice = disc.toFixed(2);
+
+    // Display brands and discount inside "brand" div
+    document.getElementById("brand").innerHTML =
+
+      "<br><b style='color: white;'>Recommended Brands:<br>" +
+
+      "<button id='brand_btn' class='btn'>Lello</button><br>" +
+
+      "<button id='brand_btn' class='btn'>Breville</button><br>" +
+
+      "<button id='brand_btn' class='btn'>Hamilton Beach</button><br>" +
+
+      "<br><br>You are eligible for: " +
+
+      "<span style='color: hotpink;'><kbd style='font-size: 25px;'>" +
+      finalPrice +
+      "</kbd></span> discount.</b>";
+  }
+
+
+  // Function runs when Store Location button is clicked
+  function showStore(){
+
+    // Insert store information inside "stores" div
+    document.getElementById("stores").innerHTML =
+
+      "<br><img id='Judea' src='https://lh3.googleusercontent.com/gps-cs-s/AHVAwepavOGmZFhdig6HfDdvWrUL5jVbbE9mjl0CPnvbIUvSRPmFg_z9WLespi24wAZwqCZ2LcG-2-noTmgm_bbo9gEI9C3KtgTNA86Tppwd7mKTrPWb4pCMCLsb88ps7n7Bfeq5fPEsNQ=s1360-w1360-h1020-rw' class='img-thumbnail'><br>" +
+
+      "<br><b style='color: white;'>Location:<br>" +
+
+      "<i>8414-A, Dr Arcadio Santos Ave, Brgy, Parañaque, 1718 Metro Manila</i><br>" +
+
+      "<br><img id='Divisoria' src='https://lh3.googleusercontent.com/gps-cs-s/AHVAweoAfUVXZZWIC2EYynX_-xS6GUDrgkHZsRkizt3OvkQAytAoUFNMgvVDBlAesY3haNUw6jEObDX4cDTZiorceyf79DqAF2gzyz8CciN0rFGLmYmPVMEmVicXaCkHZX1V9SAQrCJq=s1360-w1360-h1020-rw'><br>" +
+
+      "<br><b style='color: white;'>Location:<br>" +
+
+      "<i>866 Tabora St, Binondo, Manila, Metro Manila</i>";
+  }
+
+</script>
+
+<br><br><br>
+
+<!-- FOOTER -->
+<div class="footer">
+  <hr style="color:white;">
+  <center>&copy; <label style="color:white;">Aisha Alshamsi</label></center>
+</div>
+
+</body>
+</html>
